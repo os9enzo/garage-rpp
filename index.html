@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Garage RP - Comptabilité</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    background: #111;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px black;
+}
+
+header {
+    text-align: center;
+}
+
+header img {
+    width: 120px;
+}
+
+h1 {
+    color: #f1c40f;
+}
+
+h2 {
+    margin-top: 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #444;
+    padding: 8px;
+    text-align: center;
+}
+
+th {
+    background: #222;
+}
+
+input, select, button {
+    padding: 8px;
+    margin: 5px;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    background: #f1c40f;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e0b70f;
+}
+
+.bilan {
+    margin-top: 20px;
+    font-size: 18px;
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<header>
+    <!-- LOGO -->
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Gear_icon.svg">
+    <h1>Garage A1PCR</h1>
+    <p>Comptabilité RP – GTA RP</p>
+</header>
+
+<h2>➕ Ajouter une opération</h2>
+
+<select id="type">
+    <option value="recette">Recette</option>
+    <option value="depense">Dépense</option>
+</select>
+
+<input type="text" id="desc" placeholder="Description">
+<input type="number" id="montant" placeholder="Montant">
+
+<button onclick="ajouter()">Ajouter</button>
+
+<h2>📊 Tableau comptable</h2>
+
+<table id="table">
+<tr>
+    <th>Type</th>
+    <th>Description</th>
+    <th>Montant ($)</th>
+</tr>
+</table>
+
+<div class="bilan">
+    💰 Recettes : <span id="recettes">0</span> $<br>
+    💸 Dépenses : <span id="depenses">0</span> $<br>
+    📈 <strong>Bénéfice : <span id="benefice">0</span> $</strong>
+</div>
+
+<footer>
+    RP uniquement – Données fictives
+</footer>
+</div>
+
+<script>
+let totalRecettes = 0;
+let totalDepenses = 0;
+
+function ajouter() {
+    let type = document.getElementById("type").value;
+    let desc = document.getElementById("desc").value;
+    let montant = Number(document.getElementById("montant").value);
+
+    if (!desc || !montant) return alert("Remplis tous les champs");
+
+    let table = document.getElementById("table");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerText = type;
+    row.insertCell(1).innerText = desc;
+    row.insertCell(2).innerText = montant;
+
+    if (type === "recette") {
+        totalRecettes += montant;
+    } else {
+        totalDepenses += montant;
+    }
+
+    document.getElementById("recettes").innerText = totalRecettes;
+    document.getElementById("depenses").innerText = totalDepenses;
+    document.getElementById("benefice").innerText = totalRecettes - totalDepenses;
+
+    document.getElementById("desc").value = "";
+    document.getElementById("montant").value = "";
+}
+</script>
+
+</body>
+</html>
